@@ -26,14 +26,21 @@ I'm studying for a B.Sc. in Data Science at the University of Nairobi (2025–20
 
 ### Projects
 
-These are apps I built to solve problems I had. I made them with an AI coding assistant while I learn to write code by hand, so they show what I wanted to make, not yet what I can write unaided.
+These are apps I built to solve problems I had. I made them with an AI coding assistant while I learn to write code by hand, so they show what I wanted to make, not yet what I can write unaided. Each one's limits, and what it taught me, are on [the projects section of my site](https://collinsmwangi.me/#projects).
 
-| Project | What it is | Built with | Links |
-| :--- | :--- | :--- | :--- |
-| **TechBros Library** | An offline-first educational platform for low-connectivity environments | JavaScript, PWA | [Live](https://techbros.pages.dev) • [Code](https://github.com/ny-collins/techbros) |
-| **SpeedCheck** | A small tool that measures network latency and bandwidth | JavaScript | [Live](https://speed-test-ahc.pages.dev) • [Code](https://github.com/ny-collins/internet_speed_test) |
-| **Curiosity** | A content discovery PWA | Firebase | [Live](https://curiosity-pwa.web.app) • [Code](https://github.com/ny-collins/curiosity-pwa) |
-| **Cowee KJV Bible** | A minimalist KJV Bible app with offline and PWA support | Svelte | [Live](https://coweekjv.pages.dev) • [Code](https://github.com/ny-collins/coweekjv) |
+<!-- projects:start -->
+| Project | What it is | Status | Stack | Links |
+| --- | --- | --- | --- | --- |
+| CoweeKJV | A King James Version Bible reader, with the Apocrypha, that installs like an app and can filter books by Protestant, Catholic or Orthodox canon. | Live | SvelteKit, Svelte 5, PWA, Cloudflare Pages | [live](https://coweekjv.pages.dev) · [code](https://github.com/ny-collins/coweekjv) |
+| SpeedCheck | A browser speed test that reports download, upload, latency, jitter and latency under load. | Live | JavaScript, Web Workers, Node.js, Express | [live](https://speed-test-ahc.pages.dev) · [code](https://github.com/ny-collins/internet_speed_test) |
+| Geodrome | An interactive 3D globe and 2D map for finding antipodes, great circles and distances between points. | Live | TypeScript, Three.js, Vite, Canvas | [live](https://geodrome.pages.dev) · [code](https://github.com/ny-collins/geodrome) |
+| TechBros | A study library that keeps files available offline and sends them directly between two devices. | Live | JavaScript, Vite, WebRTC, PeerJS, IndexedDB, Cloudflare R2 | [live](https://techbros.pages.dev) · [code](https://github.com/ny-collins/techbros) |
+| Curiosity | A private journal and notes app that works offline and syncs across devices. | Live | React, Vite, Dexie, Firebase, WebAuthn | [live](https://curiosity-pwa.web.app) · [code](https://github.com/ny-collins/curiosity-pwa) |
+| Transcript Template | A LaTeX template for typesetting your own University of Nairobi grades as a one-page PDF. | Tool | LaTeX, xltabular, fancyhdr | [code](https://github.com/ny-collins/transcript_template) |
+| Waste2Build | A prototype marketplace where sellers list sorted plastic waste and recyclers book pickups. | Archived | React, Express, SQLite | [code](https://github.com/ny-collins/waste2build) |
+<!-- projects:end -->
+
+<sub>This table is generated from [`portfolio/src/data/projects.json`](portfolio/src/data/projects.json), the same file the website reads. Edit that file, not the table.</sub>
 
 More repositories are on [my GitHub profile](https://github.com/ny-collins?tab=repositories).
 

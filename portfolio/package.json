@@ -13,7 +13,8 @@
     "test:e2e": "playwright test",
     "test:e2e:pages": "E2E_PAGES=1 playwright test",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name portfolio",
-    "test:e2e:ui": "playwright test --ui"
+    "test:e2e:ui": "playwright test --ui",
+    "readme": "node scripts/readme-projects.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.0",

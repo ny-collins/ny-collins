@@ -6,8 +6,23 @@ test.describe('Portfolio Homepage', () => {
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('Learning how things work');
     await expect(page.locator('h2:has-text("Projects")')).toBeVisible();
-    const projectCards = page.locator('a[aria-label*="project"]');
-    await expect(projectCards).toHaveCount(4);
+    await expect(page.locator('article[data-project]')).toHaveCount(7);
+  });
+
+  test('groups projects by status and labels each card', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('[data-group="live"] article')).toHaveCount(5);
+    await expect(page.locator('[data-group="tool"] article')).toHaveCount(1);
+    await expect(page.locator('[data-group="archived"] article')).toHaveCount(1);
+    await expect(page.locator('[data-project="waste2build"]')).toContainText('Archived');
+    await expect(page.locator('[data-project="coweekjv"] a[href="https://coweekjv.pages.dev"]')).toBeVisible();
+    await expect(page.locator('[data-project="kenyapool"]')).toHaveCount(0);
+  });
+
+  test('says once, outside the project cards, that the apps were built with an AI assistant', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByTestId('how-i-work')).toContainText('AI coding assistant');
+    await expect(page.locator('#projects')).not.toContainText('AI coding assistant');
   });
 
   test('all external links open in new tab with proper security', async ({ page }) => {

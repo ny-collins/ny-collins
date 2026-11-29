@@ -1,51 +1,42 @@
 import { describe, it, expect } from 'vitest';
-import { projects } from '../../src/data/projects';
+import projects from '../../src/data/projects.json';
 
-describe('Portfolio Data Validation', () => {
-  it('should have projects defined', () => {
-    expect(projects).toBeDefined();
-    expect(projects.length).toBeGreaterThan(0);
+const STATUSES = ['live', 'tool', 'archived'];
+
+describe('project data', () => {
+  it('has unique ids', () => {
+    const ids = projects.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it('all project URLs should be valid HTTPS links', () => {
-    projects.forEach(project => {
-      expect(project.url).toMatch(/^https:\/\//);
-      expect(project.url).not.toContain('localhost');
-      expect(project.url).not.toContain('127.0.0.1');
-    });
+  it('gives every project the fields the page prints', () => {
+    for (const p of projects) {
+      for (const key of ['id', 'title', 'summary', 'learned', 'limits'] as const) {
+        expect(p[key], `${p.id}.${key}`).toMatch(/\S/);
+      }
+      expect(p.stack.length, `${p.id}.stack`).toBeGreaterThan(0);
+      expect(STATUSES, `${p.id}.status`).toContain(p.status);
+    }
   });
 
-  it('all projects should have required fields', () => {
-    projects.forEach(project => {
-      expect(project.title).toBeTruthy();
-      expect(project.title.length).toBeGreaterThan(0);
-      expect(project.desc).toBeTruthy();
-      expect(project.desc.length).toBeGreaterThan(10);
-      expect(project.stack).toBeInstanceOf(Array);
-      expect(project.stack.length).toBeGreaterThan(0);
-      expect(project.tag).toBeTruthy();
-      expect(project.url).toBeTruthy();
-    });
+  it('keeps summaries short enough for a card', () => {
+    for (const p of projects) expect(p.summary.length, p.id).toBeLessThanOrEqual(170);
   });
 
-  it('stack items should be non-empty strings', () => {
-    projects.forEach(project => {
-      project.stack.forEach(tech => {
-        expect(typeof tech).toBe('string');
-        expect(tech.length).toBeGreaterThan(0);
-      });
-    });
+  it('links each project to its repository under ny-collins', () => {
+    for (const p of projects) expect(p.repo, p.id).toMatch(/^https:\/\/github\.com\/ny-collins\/[\w.-]+$/);
   });
 
-  it('project titles should be unique', () => {
-    const titles = projects.map(p => p.title);
-    const uniqueTitles = new Set(titles);
-    expect(uniqueTitles.size).toBe(titles.length);
+  it('requires an https demo link for live projects, and none for the others', () => {
+    for (const p of projects) {
+      if (p.status === 'live') expect((p as { demo?: string }).demo, p.id).toMatch(/^https:\/\//);
+      else expect((p as { demo?: string }).demo, p.id).toBeUndefined();
+    }
   });
 
-  it('project URLs should be unique', () => {
-    const urls = projects.map(p => p.url);
-    const uniqueUrls = new Set(urls);
-    expect(uniqueUrls.size).toBe(urls.length);
+  it('does not show unfinished or abandoned projects as live', () => {
+    const live = projects.filter((p) => p.status === 'live').map((p) => p.id);
+    expect(live).not.toContain('waste2build');
+    expect(live).not.toContain('kenyapool');
   });
 });

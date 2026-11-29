@@ -1,6 +1,6 @@
 ---
 import TerminalLayout from '../layouts/TerminalLayout.astro';
-import { projects } from '../data/projects';
+import { groups, byStatus } from '../data/projects';
 import { experiments } from '../data/experiments';
 ---
 
@@ -21,6 +21,11 @@ import { experiments } from '../data/experiments';
       I study mathematics, computers and networks, and I use this site to share what I build and what I'm working out.
     </p>
 
+    <p class="mt-4 text-sm text-zinc-400 max-w-2xl leading-relaxed" data-testid="how-i-work">
+      I build my apps with an AI coding assistant while I learn to write code by hand, so the projects below show
+      what I set out to make, not yet what I can write unaided.
+    </p>
+
     <div class="mt-10 flex flex-wrap gap-4 font-mono text-sm">
       <div class="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded flex items-center gap-2 text-zinc-300">
         <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
@@ -37,13 +42,12 @@ import { experiments } from '../data/experiments';
     </div>
   </section>
 
-  <section class="mb-20">
+  <section class="mb-20" id="projects">
     <div class="flex items-center justify-between mb-8">
       <div>
         <h2 class="text-2xl font-bold text-white">Projects</h2>
         <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          Apps I built to solve problems I had. I made them with an AI coding assistant while I learn to write code by hand,
-          so they show what I wanted to make, not yet what I can write unaided.
+          What I have built, what each one taught me, and what does not work yet.
         </p>
       </div>
       <a
@@ -57,35 +61,69 @@ import { experiments } from '../data/experiments';
       </a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {projects.map(project => (
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${project.title} project`}
-          class="group relative bg-zinc-900/40 border border-zinc-800 hover:border-zinc-600 rounded-xl p-6 transition-all hover:bg-zinc-900/60 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-        >
-          <div class="mb-4 flex justify-between items-start">
-            <div class={`p-2 rounded-lg ${project.iconBg} ${project.iconColor}`}>
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={project.iconPath}></path>
-              </svg>
-            </div>
-            <span class="font-mono text-[10px] text-zinc-400 group-hover:text-zinc-300 transition-colors">{project.tag}</span>
-          </div>
-          <h3 class={`text-xl font-bold text-white mb-2 transition-colors ${project.hoverColor}`}>{project.title}</h3>
-          <p class="text-zinc-400 text-sm mb-4 leading-relaxed">
-            {project.desc}
-          </p>
-          <div class="flex gap-2 font-mono text-[10px] text-zinc-300">
-            {project.stack.map(tech => (
-              <span class="px-2 py-1 bg-zinc-700 rounded">{tech}</span>
-            ))}
-          </div>
-        </a>
-      ))}
-    </div>
+    {groups.map(group => byStatus(group.status).length > 0 && (
+      <div class="mb-10 last:mb-0" data-group={group.status}>
+        <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-zinc-400">{group.heading}</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {byStatus(group.status).map(project => (
+            <article
+              data-project={project.id}
+              class={`flex flex-col rounded-xl border p-6 ${group.status === 'archived' ? 'border-zinc-800/70 bg-zinc-900/20' : 'border-zinc-800 bg-zinc-900/40'}`}
+            >
+              <div class="mb-3 flex items-start justify-between gap-4">
+                <h4 class="text-xl font-bold text-white">{project.title}</h4>
+                <span class="shrink-0 rounded border border-zinc-700 px-2 py-0.5 font-mono text-[11px] text-zinc-300">{group.badge}</span>
+              </div>
+              <p class="mb-4 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
+              <ul class="mb-4 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300" aria-label="Technologies used">
+                {project.stack.map(tech => (
+                  <li class="rounded bg-zinc-700 px-2 py-1">{tech}</li>
+                ))}
+              </ul>
+              <dl class="space-y-3 text-sm">
+                <div>
+                  <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">What it taught me</dt>
+                  <dd class="mt-1 leading-relaxed text-zinc-300">{project.learned}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Limits</dt>
+                  <dd class="mt-1 leading-relaxed text-zinc-300">{project.limits}</dd>
+                </div>
+              </dl>
+              {project.credit && (
+                <p class="mt-3 text-xs text-zinc-400">
+                  {project.credit.label}{' '}
+                  <a
+                    href={project.credit.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
+                  >{project.credit.name}</a>
+                </p>
+              )}
+              <div class="mt-auto flex gap-5 pt-5 font-mono text-sm">
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${project.title}`}
+                    class="text-emerald-400 hover:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
+                  >live -></a>
+                )}
+                <a
+                  href={project.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} source code on GitHub`}
+                  class="text-zinc-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
+                >source -></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ))}
   </section>
 
   <section class="mb-20">

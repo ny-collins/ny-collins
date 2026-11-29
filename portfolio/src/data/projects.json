@@ -1,0 +1,78 @@
+[
+  {
+    "id": "coweekjv",
+    "title": "CoweeKJV",
+    "status": "live",
+    "summary": "A King James Version Bible reader, with the Apocrypha, that installs like an app and can filter books by Protestant, Catholic or Orthodox canon.",
+    "stack": ["SvelteKit", "Svelte 5", "PWA", "Cloudflare Pages"],
+    "learned": "Prerendering a static site from JSON data, writing a service worker, and checking the text against known verse counts (31,102 verses in the 66-book canon).",
+    "limits": "Offline reading is only guaranteed for chapters you have already opened. Search covers book names, not verse text.",
+    "demo": "https://coweekjv.pages.dev",
+    "repo": "https://github.com/ny-collins/coweekjv",
+    "credit": { "label": "Text from", "name": "aruljohn/Bible-kjv", "url": "https://github.com/aruljohn/Bible-kjv" }
+  },
+  {
+    "id": "speedcheck",
+    "title": "SpeedCheck",
+    "status": "live",
+    "summary": "A browser speed test that reports download, upload, latency, jitter and latency under load.",
+    "stack": ["JavaScript", "Web Workers", "Node.js", "Express"],
+    "learned": "Why a test uses parallel streams and discards a warm-up period (TCP slow start), and how bufferbloat is measured as the rise in latency under load.",
+    "limits": "The test server is in Amsterdam, so it measures the path to Amsterdam, and it has not been calibrated against a reference test. The free-tier server sleeps when idle, so the first run can be slow.",
+    "demo": "https://speed-test-ahc.pages.dev",
+    "repo": "https://github.com/ny-collins/internet_speed_test"
+  },
+  {
+    "id": "geodrome",
+    "title": "Geodrome",
+    "status": "live",
+    "summary": "An interactive 3D globe and 2D map for finding antipodes, great circles and distances between points.",
+    "stack": ["TypeScript", "Three.js", "Vite", "Canvas"],
+    "learned": "Converting between latitude and longitude and 3D vectors, the haversine formula, and tracing a great circle by rotating a point about an axis.",
+    "limits": "Two known bugs that I am fixing: great circles at diagonal headings are drawn mirrored left to right, and the 2D map is labelled Mercator but is an equirectangular projection.",
+    "demo": "https://geodrome.pages.dev",
+    "repo": "https://github.com/ny-collins/geodrome"
+  },
+  {
+    "id": "techbros",
+    "title": "TechBros",
+    "status": "live",
+    "summary": "A study library that keeps files available offline and sends them directly between two devices.",
+    "stack": ["JavaScript", "Vite", "WebRTC", "PeerJS", "IndexedDB", "Cloudflare R2"],
+    "learned": "How two browsers connect with WebRTC (signalling, STUN and TURN), sending files in chunks with a SHA-256 check, and storing them in IndexedDB.",
+    "limits": "Uploading to the shared library is an admin feature that I have not hardened yet.",
+    "demo": "https://techbros.pages.dev",
+    "repo": "https://github.com/ny-collins/techbros"
+  },
+  {
+    "id": "curiosity",
+    "title": "Curiosity",
+    "status": "live",
+    "summary": "A private journal and notes app that works offline and syncs across devices.",
+    "stack": ["React", "Vite", "Dexie", "Firebase", "WebAuthn"],
+    "learned": "Local-first design, where every change is written to IndexedDB first and then synced to Firestore, and registering and verifying biometric credentials with WebAuthn.",
+    "limits": "The PIN-locked vault is a convenience lock, not strong encryption. Do not store real passwords in it.",
+    "demo": "https://curiosity-pwa.web.app",
+    "repo": "https://github.com/ny-collins/curiosity-pwa"
+  },
+  {
+    "id": "transcript-template",
+    "title": "Transcript Template",
+    "status": "tool",
+    "summary": "A LaTeX template for typesetting your own University of Nairobi grades as a one-page PDF.",
+    "stack": ["LaTeX", "xltabular", "fancyhdr"],
+    "learned": "Page layout in LaTeX: table headers that repeat across pages, running headers and footers, and optional assets.",
+    "limits": "Unofficial and for personal records only. Not issued by or affiliated with the university.",
+    "repo": "https://github.com/ny-collins/transcript_template"
+  },
+  {
+    "id": "waste2build",
+    "title": "Waste2Build",
+    "status": "archived",
+    "summary": "A prototype marketplace where sellers list sorted plastic waste and recyclers book pickups.",
+    "stack": ["React", "Express", "SQLite"],
+    "learned": "Role-based access with JWT, an update that lets only one recycler accept a listing, and image uploads.",
+    "limits": "Prototype only. Listing and pickup booking work; rewards and payments were never built.",
+    "repo": "https://github.com/ny-collins/waste2build"
+  }
+]

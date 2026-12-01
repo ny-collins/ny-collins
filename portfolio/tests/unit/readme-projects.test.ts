@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderTable, replaceBlock, START, END } from '../../scripts/readme-projects.mjs';
+import { renderTable, renderBackground, replaceBlock, START, END, BG_START, BG_END } from '../../scripts/readme-projects.mjs';
 
 const sample = [
   { title: 'A|B', summary: 'Does  a thing.', status: 'live', stack: ['X', 'Y'], demo: 'https://a.example', repo: 'https://github.com/ny-collins/a' },
@@ -39,5 +39,24 @@ describe('replaceBlock', () => {
     expect(replaceBlock('no markers', 'NEW')).toBeNull();
     expect(replaceBlock(`${END}\n${START}`, 'NEW')).toBeNull();
     expect(replaceBlock(`${START}${END}${START}${END}`, 'NEW')).toBeNull();
+  });
+});
+
+describe('renderBackground', () => {
+  const items = [
+    { title: 'Intern', place: 'Swiftel Fibre', period: 'Feb \u2013 Aug 2025', summary: 'Did  things.' },
+    { title: 'Course', place: 'IYF', period: 'Graduated June 2025', summary: 'Web development.' },
+  ];
+
+  it('renders one bullet per entry, collapsing whitespace', () => {
+    expect(renderBackground(items).split('\n')).toEqual([
+      '- **Intern, Swiftel Fibre, Feb \u2013 Aug 2025.** Did things.',
+      '- **Course, IYF, Graduated June 2025.** Web development.',
+    ]);
+  });
+
+  it('replaces its own block without touching the projects block', () => {
+    const readme = `${START}\nT\n${END}\n${BG_START}\nold\n${BG_END}\n`;
+    expect(replaceBlock(readme, 'NEW', BG_START, BG_END)).toBe(`${START}\nT\n${END}\n${BG_START}\nNEW\n${BG_END}\n`);
   });
 });

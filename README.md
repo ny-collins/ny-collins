@@ -20,8 +20,11 @@ I'm studying for a B.Sc. in Data Science at the University of Nairobi (2025–20
 
 ### Background
 
-- **Networking intern at a local ISP, Feb – Aug 2025.** I was exposed to the field team (fibre work, client devices such as ONTs, routers and access points), the ICT team (server configuration, packages, subscriber management and routing) and the marketing team, where I designed posters and formalised the company's SVG logo sets. I also took part in a company website project that did not succeed.
-- **International Youth Foundation skills programme, 2025.** Computer programming (web development).
+<!-- background:start -->
+- **B.Sc. Data Science, University of Nairobi, 2025 – 2029.** Studying data science. Mathematics and the sciences are what drew me in, and I like working down through the abstractions until I reach the fundamentals underneath.
+- **Networking intern, Swiftel Fibre, Feb – Aug 2025.** Exposed to the field team (fibre work, client devices such as ONTs, routers and access points), the ICT team (server configuration, packages, subscriber management and routing) and the marketing team, where I designed posters and formalised the company's SVG logo sets. I also took part in a company website project that did not succeed.
+- **Skills programme: computer programming, International Youth Foundation, Graduated June 2025.** A course in web development.
+<!-- background:end -->
 - **Daily system:** Linux (Ubuntu).
 
 ### Projects

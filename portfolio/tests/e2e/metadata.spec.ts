@@ -74,3 +74,22 @@ test.describe('Footer and 404', () => {
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
   });
 });
+
+test.describe('Every notebook entry', () => {
+  test('is listed on the homepage and has a title, canonical URL and a reachable social card', async ({ page, request }) => {
+    await page.goto('/');
+    const ids = await page.locator('a[data-notebook]').evaluateAll((els) => els.map((e) => e.getAttribute('data-notebook')));
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      const res = await page.goto(`/notebook/${id}/`);
+      expect(res?.status(), id).toBe(200);
+      await expect(page.locator('h1'), id).toHaveText(/\S/);
+      await expect(page.locator('link[rel="canonical"]'), id).toHaveAttribute('href', new RegExp(`/notebook/${id}/$`));
+      const card = await content(page, 'meta[property="og:image"]');
+      // og:image is absolute (the production host); fetch the same path from the server under test.
+      const image = await request.get(new URL(card!).pathname);
+      expect(image.status(), `${id} card`).toBe(200);
+      expect(image.headers()['content-type'], `${id} card`).toBe('image/png');
+    }
+  });
+});

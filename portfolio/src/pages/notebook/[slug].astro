@@ -1,0 +1,40 @@
+---
+import { getCollection, render } from 'astro:content';
+import TerminalLayout from '../../layouts/TerminalLayout.astro';
+import FloatVisualizer from '../../components/FloatVisualizer.svelte';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('notebook');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description, intro, interactive, image, imageAlt } = entry.data;
+---
+
+<TerminalLayout title={title} description={description} image={image} imageAlt={imageAlt}>
+  <div class="max-w-3xl mx-auto" data-notebook-entry={entry.id}>
+
+    <a href="/" class="inline-flex items-center text-xs font-mono text-zinc-400 hover:text-white mb-8 transition-colors">
+      <svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+      cd ..
+    </a>
+
+    <header class="mb-12">
+      <h1 class="text-3xl font-bold text-white mb-4">{title}</h1>
+      <p class="text-zinc-400 leading-relaxed">{intro}</p>
+    </header>
+
+    {interactive === 'float-visualizer' && (
+      <div class="mb-12">
+        <FloatVisualizer client:load />
+      </div>
+    )}
+
+    <div class="notebook-prose">
+      <Content />
+    </div>
+
+  </div>
+</TerminalLayout>

@@ -1,1 +1,30 @@
 @import "tailwindcss";
+
+/* Prose of notebook entries (rendered Markdown). Plain CSS, so it does not depend on Tailwind
+   scanning the .md files for class names. */
+.notebook-prose { color: #a1a1aa; font-size: 0.875rem; line-height: 1.7; overflow-wrap: anywhere; }
+.notebook-prose > * + * { margin-top: 1.5rem; }
+.notebook-prose h2 {
+  color: #fff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.875rem;
+  text-transform: uppercase; border-bottom: 1px solid #27272a; padding-bottom: 0.5rem;
+}
+.notebook-prose h3 { color: #fff; font-weight: 700; margin-top: 2rem; }
+.notebook-prose strong { color: #fff; }
+.notebook-prose a { color: #34d399; text-decoration: underline; text-underline-offset: 2px; }
+.notebook-prose ul, .notebook-prose ol { padding-left: 1.25rem; }
+.notebook-prose ul { list-style: disc; }
+.notebook-prose ol { list-style: decimal; }
+.notebook-prose li + li { margin-top: 0.25rem; }
+.notebook-prose code { font-family: 'JetBrains Mono', ui-monospace, monospace; color: #34d399; font-size: 0.85em; }
+.notebook-prose pre {
+  background: rgba(24, 24, 27, 0.5); border: 1px solid #27272a; border-radius: 0.5rem;
+  padding: 1rem; overflow-x: auto; overflow-wrap: normal;
+}
+.notebook-prose pre code { color: #d4d4d8; }
+.notebook-prose blockquote { border-left: 2px solid #3f3f46; padding-left: 1rem; }
+.notebook-prose table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; border: 1px solid #27272a; }
+.notebook-prose th { background: #18181b; color: #d4d4d8; text-align: left; padding: 0.75rem; }
+.notebook-prose td { padding: 0.75rem; border-top: 1px solid #27272a; }
+.notebook-prose .t-sign { color: #f87171; }
+.notebook-prose .t-exponent { color: #4ade80; }
+.notebook-prose .t-fraction { color: #60a5fa; }

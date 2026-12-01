@@ -7,6 +7,9 @@ export default defineConfig({
     site: 'https://collinsmwangi.me',
     output: 'static',
     integrations: [sitemap(), svelte()],
+    // Syntax highlighting writes inline style="" attributes, which the CSP blocks. Turn it on only
+    // together with a CSP decision.
+    markdown: { syntaxHighlight: false },
     vite: {
         plugins: [tailwindcss()]
     }

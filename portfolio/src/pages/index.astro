@@ -1,8 +1,11 @@
 ---
 import TerminalLayout from '../layouts/TerminalLayout.astro';
 import { groups, byStatus } from '../data/projects';
-import { experiments } from '../data/experiments';
+import { getCollection } from 'astro:content';
 import { background } from '../data/background';
+
+// Newest first.
+const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
 <TerminalLayout title="Collins Mwangi, Data Science student" home>
@@ -148,22 +151,23 @@ import { background } from '../data/background';
     </div>
 
     <div class="grid gap-4">
-      {experiments.map(exp => (
+      {notebook.map(entry => (
         <a
-          href={exp.url}
+          href={`/notebook/${entry.id}/`}
+          data-notebook={entry.id}
           class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-zinc-900/20 border border-zinc-800/50 hover:border-zinc-600 rounded-lg group transition-all hover:bg-zinc-900/40 focus:outline-none focus:ring-2 focus:ring-emerald-500"
         >
           <div class="flex-1">
             <div class="flex items-center gap-3 mb-2">
               <span class="font-mono text-xs text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Active</span>
-              <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{exp.title}</h3>
+              <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{entry.data.title}</h3>
             </div>
-            <p class="text-sm text-zinc-400 font-mono">{exp.desc}</p>
+            <p class="text-sm text-zinc-400 font-mono">{entry.data.summary}</p>
           </div>
 
           <div class="mt-4 md:mt-0 flex items-center gap-4 text-xs font-mono text-zinc-400">
             <div class="flex gap-2">
-              {exp.tags.map(tag => (
+              {entry.data.tags.map(tag => (
                 <span>#{tag}</span>
               ))}
             </div>

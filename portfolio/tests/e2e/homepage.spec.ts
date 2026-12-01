@@ -26,6 +26,12 @@ test.describe('Portfolio Homepage', () => {
     await expect(page.locator('#projects')).not.toContainText('AI coding assistant');
   });
 
+  test('shows the background timeline', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#background li[data-background]')).toHaveCount(3);
+    await expect(page.locator('#background')).toContainText('University of Nairobi');
+  });
+
   test('all external links open in new tab with proper security', async ({ page }) => {
     await page.goto('/');
     const projectLinks = page.locator('a[target="_blank"]');

@@ -2,6 +2,7 @@
 import TerminalLayout from '../layouts/TerminalLayout.astro';
 import { groups, byStatus } from '../data/projects';
 import { experiments } from '../data/experiments';
+import { background } from '../data/background';
 ---
 
 <TerminalLayout title="Collins Mwangi, Data Science student" home>
@@ -124,6 +125,20 @@ import { experiments } from '../data/experiments';
         </div>
       </div>
     ))}
+  </section>
+
+  <section class="mb-20" id="background">
+    <h2 class="mb-8 text-2xl font-bold text-white">Background</h2>
+    <ol class="space-y-8 border-l border-zinc-800 pl-6">
+      {background.map(item => (
+        <li data-background={item.id}>
+          <p class="font-mono text-xs uppercase tracking-widest text-zinc-400">{item.period}</p>
+          <h3 class="mt-1 text-lg font-bold text-white">{item.title}</h3>
+          <p class="text-sm text-zinc-400">{item.place}</p>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-300">{item.summary}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
   <section class="mb-20">

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "uon-data-science",
+    "period": "2025 \u2013 2029",
+    "title": "B.Sc. Data Science",
+    "place": "University of Nairobi",
+    "summary": "Studying data science. Mathematics and the sciences are what drew me in, and I like working down through the abstractions until I reach the fundamentals underneath."
+  },
+  {
+    "id": "isp-internship",
+    "period": "Feb \u2013 Aug 2025",
+    "title": "Networking intern",
+    "place": "A local ISP",
+    "summary": "Exposed to the field team (fibre work, client devices such as ONTs, routers and access points), the ICT team (server configuration, packages, subscriber management and routing) and the marketing team, where I designed posters and formalised the company's SVG logo sets. I also took part in a company website project that did not succeed."
+  },
+  {
+    "id": "iyf-programme",
+    "period": "2025",
+    "title": "Skills programme: computer programming",
+    "place": "International Youth Foundation",
+    "summary": "A course in web development."
+  }
+]

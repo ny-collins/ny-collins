@@ -6,16 +6,17 @@ test.describe('Portfolio Homepage', () => {
     await page.goto('/');
     await expect(page.locator('h1')).toContainText('Learning how things work');
     await expect(page.locator('h2:has-text("Projects")')).toBeVisible();
-    await expect(page.locator('article[data-project]')).toHaveCount(7);
+    await expect(page.locator('article[data-project]')).toHaveCount(8);
   });
 
   test('groups projects by status and labels each card', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('[data-group="live"] article')).toHaveCount(5);
+    await expect(page.locator('[data-group="live"] article')).toHaveCount(6);
     await expect(page.locator('[data-group="tool"] article')).toHaveCount(1);
     await expect(page.locator('[data-group="archived"] article')).toHaveCount(1);
     await expect(page.locator('[data-project="waste2build"]')).toContainText('Archived');
     await expect(page.locator('[data-project="coweekjv"] a[href="https://coweekjv.pages.dev"]')).toBeVisible();
+    await expect(page.locator('[data-project="tabiri"] a[href="https://tabiri.ny-collins.workers.dev"]')).toBeVisible();
     await expect(page.locator('[data-project="kenyapool"]')).toHaveCount(0);
   });
 

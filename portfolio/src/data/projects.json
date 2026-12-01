@@ -1,5 +1,17 @@
 [
   {
+    "id": "tabiri",
+    "title": "Tabiri",
+    "status": "live",
+    "summary": "Hourly temperature forecasts for Nairobi, with an uncertainty band measured from how past forecasts compared with airport observations.",
+    "stack": ["TypeScript", "Svelte 5", "Vite", "Cloudflare Workers", "D1 (SQLite)"],
+    "learned": "Verifying a forecast against observations: error statistics kept as running totals and histograms, percentile bands, and how whole-degree airport readings add rounding noise.",
+    "limits": "Only temperature is checked, for one airport (Nairobi JKIA). The band's 80% coverage is measured on the history that produced it and has not yet been checked on new forecasts.",
+    "demo": "https://tabiri.ny-collins.workers.dev",
+    "repo": "https://github.com/ny-collins/tabiri",
+    "credit": { "label": "Forecasts from", "name": "Open-Meteo", "url": "https://open-meteo.com/" }
+  },
+  {
     "id": "coweekjv",
     "title": "CoweeKJV",
     "status": "live",

@@ -31,6 +31,7 @@ These are apps I built to solve problems I had. I made them with an AI coding as
 <!-- projects:start -->
 | Project | What it is | Status | Stack | Links |
 | --- | --- | --- | --- | --- |
+| Tabiri | Hourly temperature forecasts for Nairobi, with an uncertainty band measured from how past forecasts compared with airport observations. | Live | TypeScript, Svelte 5, Vite, Cloudflare Workers, D1 (SQLite) | [live](https://tabiri.ny-collins.workers.dev) · [code](https://github.com/ny-collins/tabiri) |
 | CoweeKJV | A King James Version Bible reader, with the Apocrypha, that installs like an app and can filter books by Protestant, Catholic or Orthodox canon. | Live | SvelteKit, Svelte 5, PWA, Cloudflare Pages | [live](https://coweekjv.pages.dev) · [code](https://github.com/ny-collins/coweekjv) |
 | SpeedCheck | A browser speed test that reports download, upload, latency, jitter and latency under load. | Live | JavaScript, Web Workers, Node.js, Express | [live](https://speed-test-ahc.pages.dev) · [code](https://github.com/ny-collins/internet_speed_test) |
 | Geodrome | An interactive 3D globe and 2D map for finding antipodes, great circles and distances between points. | Live | TypeScript, Three.js, Vite, Canvas | [live](https://geodrome.pages.dev) · [code](https://github.com/ny-collins/geodrome) |

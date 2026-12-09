@@ -4,7 +4,7 @@ import { test, expect, type Page } from '@playwright/test';
 //   npm run build && npm run test:e2e:pages
 // Against `astro preview` there is no Content-Security-Policy header and they skip themselves.
 
-const PAGES = ['/', '/notebook/ieee-754/', '/404.html'];
+const PAGES = ['/', '/notebook/ieee-754/', '/notebook/metar-rounding/', '/404.html'];
 
 async function watch(page: Page) {
   const problems: string[] = [];

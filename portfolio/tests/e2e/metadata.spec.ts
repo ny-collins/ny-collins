@@ -55,7 +55,7 @@ test.describe('IEEE 754 page metadata', () => {
 
   test('is linked from the homepage with a trailing slash, so no redirect is needed', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('a[href^="/notebook/"]')).toHaveAttribute('href', '/notebook/ieee-754/');
+    await expect(page.locator('a[data-notebook="ieee-754"]')).toHaveAttribute('href', '/notebook/ieee-754/');
   });
 });
 

@@ -7,7 +7,7 @@ import { test, expect, type Page } from '@playwright/test';
 // Without E2E_BASE_URL they skip themselves.
 test.skip(!process.env.E2E_BASE_URL, 'Set E2E_BASE_URL to a deployed address to run the live checks.');
 
-const PAGES = ['/', '/notebook/ieee-754/'];
+const PAGES = ['/', '/notebook/ieee-754/', '/notebook/metar-rounding/'];
 
 async function watch(page: Page) {
   const problems: string[] = [];

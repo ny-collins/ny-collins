@@ -63,7 +63,7 @@ test.describe('Footer and 404', () => {
   test('footer states the licence accurately', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('footer');
-    await expect(footer).toContainText('MIT License');
+    await expect(footer).toContainText('Code under the MIT License');
     await expect(footer).toContainText('Text and personal content');
     await expect(footer).not.toContainText('ENGINEERED');
   });

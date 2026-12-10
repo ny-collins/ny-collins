@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: portfolio
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: portfolio/.nvmrc
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+
+      - name: Show versions
+        run: node --version && npm --version
+
+      - name: Install (exact versions from the lockfile)
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: README generated blocks are current
+        run: npm run readme -- --check
+
+      - name: Build (astro build, then the CSP hashes)
+        run: npm run build
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests against astro preview
+        run: npm run test:e2e
+
+      - name: End-to-end tests with the Cloudflare _headers applied
+        run: npm run test:e2e:pages
+
+      - name: Audit, high severity and above
+        run: npm audit --audit-level=high
+
+      - name: Keep the Playwright report when a test fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: portfolio/playwright-report
+          if-no-files-found: ignore
+          retention-days: 7

@@ -50,7 +50,12 @@ More repositories are on [my GitHub profile](https://github.com/ny-collins?tab=r
 
 ### Notebook
 
-Things I'm working out, written down: [IEEE 754 floating point, with an interactive bit visualizer](https://portfolio.ny-collins.workers.dev/notebook/ieee-754/).
+Things I'm working out, written down:
+
+<!-- notebook:start -->
+- **[Rounding Noise in METAR Temperatures](https://portfolio.ny-collins.workers.dev/notebook/metar-rounding/)**, 2026-12-01. METAR reports whole degrees, so checking a forecast against them adds rounding noise. Derive its variance (1/12), correct for it, and see how it widens an error band.
+- **[Floating Point Internals](https://portfolio.ny-collins.workers.dev/notebook/ieee-754/)**, 2026-02-10. Interactive exploration of floating-point memory representation in the IEEE-754 Standard. Toggle bits to see how computers store decimals.
+<!-- notebook:end -->
 
 ---
 

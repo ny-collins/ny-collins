@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { renderTable, renderBackground, replaceBlock, START, END, BG_START, BG_END } from '../../scripts/readme-projects.mjs';
+import { renderTable, renderBackground, replaceBlock, parseFrontMatter, renderNotebook, START, END, BG_START, BG_END, NB_START, NB_END } from '../../scripts/readme-projects.mjs';
 
 const sample = [
   { title: 'A|B', summary: 'Does  a thing.', status: 'live', stack: ['X', 'Y'], demo: 'https://a.example', repo: 'https://github.com/ny-collins/a' },
@@ -58,5 +58,56 @@ describe('renderBackground', () => {
   it('replaces its own block without touching the projects block', () => {
     const readme = `${START}\nT\n${END}\n${BG_START}\nold\n${BG_END}\n`;
     expect(replaceBlock(readme, 'NEW', BG_START, BG_END)).toBe(`${START}\nT\n${END}\n${BG_START}\nNEW\n${BG_END}\n`);
+  });
+});
+
+describe('parseFrontMatter', () => {
+  const md = [
+    '---',
+    'title: Plain title',
+    'summary: "Quoted: with a colon and \\"escaped\\" quotes."',
+    "intro: 'It''s single quoted'",
+    'tags: [A, B]',
+    'date: 2026-12-01',
+    '---',
+    '',
+    'title: not front matter',
+  ].join('\n');
+
+  it('reads plain, double-quoted and single-quoted values and ignores the body', () => {
+    const fm = parseFrontMatter(md);
+    expect(fm.title).toBe('Plain title');
+    expect(fm.summary).toBe('Quoted: with a colon and "escaped" quotes.');
+    expect(fm.intro).toBe("It's single quoted");
+    expect(fm.date).toBe('2026-12-01');
+  });
+
+  it('throws without front matter, and on folded or block scalars', () => {
+    expect(() => parseFrontMatter('# no front matter', 'x.md')).toThrow(/x\.md: no front matter/);
+    expect(() => parseFrontMatter('---\nsummary: >\n  folded\n---\n', 'y.md')).toThrow(/y\.md: "summary" uses a folded/);
+  });
+});
+
+describe('renderNotebook', () => {
+  const entries = [
+    { id: 'old', title: 'Old', summary: 'First  one.', date: '2026-02-10' },
+    { id: 'new', title: 'New', summary: 'Second one.', date: '2026-12-01' },
+  ];
+
+  it('lists newest first with a link to each entry page', () => {
+    expect(renderNotebook(entries, 'https://x.example').split('\n')).toEqual([
+      '- **[New](https://x.example/notebook/new/)**, 2026-12-01. Second one.',
+      '- **[Old](https://x.example/notebook/old/)**, 2026-02-10. First one.',
+    ]);
+  });
+
+  it('does not reorder the array it is given', () => {
+    renderNotebook(entries, 'https://x.example');
+    expect(entries[0].id).toBe('old');
+  });
+
+  it('replaces its own block with the notebook markers', () => {
+    const readme = `${NB_START}\nold\n${NB_END}\n`;
+    expect(replaceBlock(readme, 'NEW', NB_START, NB_END)).toBe(`${NB_START}\nNEW\n${NB_END}\n`);
   });
 });

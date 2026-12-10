@@ -26,7 +26,7 @@ const {
 } = Astro.props;
 
 // `site` comes from astro.config.mjs, so the hostname lives in exactly one place.
-const site = Astro.site ?? new URL('https://collinsmwangi.me');
+const site = Astro.site ?? new URL('https://portfolio.ny-collins.workers.dev');
 const fullTitle = home ? title : `${title} | ${SITE_NAME}`;
 const pageURL = new URL(Astro.url.pathname, site).toString();
 const socialImageURL = new URL(image, site).toString();

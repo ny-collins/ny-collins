@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import svelte from '@astrojs/svelte';
 
 export default defineConfig({
-    site: 'https://collinsmwangi.me',
+    site: 'https://portfolio.ny-collins.workers.dev',
     output: 'static',
     integrations: [sitemap(), svelte()],
     // Syntax highlighting writes inline style="" attributes, which the CSP blocks. Turn it on only

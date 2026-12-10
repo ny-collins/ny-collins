@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 // These checks only make sense on a deployed address, where Cloudflare sits in front of the files
 // and can rewrite them. Local runs cannot see that. Run them after every deploy:
-//   PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 E2E_BASE_URL=https://collinsmwangi.me \
+//   PLAYWRIGHT_HOST_PLATFORM_OVERRIDE=ubuntu24.04-x64 E2E_BASE_URL=https://portfolio.ny-collins.workers.dev \
 //     npx playwright test tests/e2e/live.spec.ts
 // Without E2E_BASE_URL they skip themselves.
 test.skip(!process.env.E2E_BASE_URL, 'Set E2E_BASE_URL to a deployed address to run the live checks.');

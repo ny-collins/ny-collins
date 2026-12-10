@@ -6,7 +6,7 @@
   </p>
 
   <p>
-    <a href="https://collinsmwangi.me">collinsmwangi.me</a> •
+    <a href="https://portfolio.ny-collins.workers.dev">portfolio.ny-collins.workers.dev</a> •
     <a href="mailto:mwangicollins391@gmail.com">Email</a> •
     <a href="https://x.com/CollinsMwa206">X</a>
   </p>
@@ -29,7 +29,7 @@ I'm studying for a B.Sc. in Data Science at the University of Nairobi (2025–20
 
 ### Projects
 
-These are apps I built to solve problems I had. I made them with an AI coding assistant while I learn to write code by hand, so they show what I wanted to make, not yet what I can write unaided. Each one's limits, and what it taught me, are on [the projects section of my site](https://collinsmwangi.me/#projects).
+These are apps I built to solve problems I had. I made them with an AI coding assistant while I learn to write code by hand, so they show what I wanted to make, not yet what I can write unaided. Each one's limits, and what it taught me, are on [the projects section of my site](https://portfolio.ny-collins.workers.dev/#projects).
 
 <!-- projects:start -->
 | Project | What it is | Status | Stack | Links |
@@ -50,7 +50,7 @@ More repositories are on [my GitHub profile](https://github.com/ny-collins?tab=r
 
 ### Notebook
 
-Things I'm working out, written down: [IEEE 754 floating point, with an interactive bit visualizer](https://collinsmwangi.me/notebook/ieee-754/).
+Things I'm working out, written down: [IEEE 754 floating point, with an interactive bit visualizer](https://portfolio.ny-collins.workers.dev/notebook/ieee-754/).
 
 ---
 

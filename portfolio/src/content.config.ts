@@ -1,7 +1,8 @@
 // The notebook is a content collection: one Markdown file per entry in src/content/notebook/.
 // A file's name is its URL (ieee-754.md -> /notebook/ieee-754/). The build fails if the front
 // matter breaks these rules, so a bad entry cannot be deployed.
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const notebook = defineCollection({

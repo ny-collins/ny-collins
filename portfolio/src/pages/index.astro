@@ -58,7 +58,6 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
         href="https://github.com/ny-collins"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="View all my repositories on GitHub"
         class="text-sm font-mono text-zinc-400 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded px-2"
       >
         view_all_on_github ->
@@ -111,17 +110,15 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Open ${project.title}`}
                     class="text-emerald-400 hover:text-emerald-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
-                  >live -></a>
+                  >live ->{' '}<span class="sr-only">{project.title}</span></a>
                 )}
                 <a
                   href={project.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${project.title} source code on GitHub`}
                   class="text-zinc-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded"
-                >source -></a>
+                >source ->{' '}<span class="sr-only">{project.title}</span></a>
               </div>
             </article>
           ))}
@@ -184,7 +181,6 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
     <div class="flex justify-center gap-6">
       <a
         href="mailto:mwangicollins391@gmail.com"
-        aria-label="Send an email to Collins Mwangi"
         class="px-6 py-3 bg-white text-black font-bold rounded hover:bg-zinc-200 transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-400"
       >
         Email Me

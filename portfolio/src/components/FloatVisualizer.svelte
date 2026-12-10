@@ -87,9 +87,8 @@
 
   function bitLabel(index: number): string {
     const pos = 31 - index;
-    const state = bitArray[index] === 1 ? 'set' : 'clear';
     const name = { sign: 'Sign bit', exponent: 'Exponent bit', fraction: 'Fraction bit' }[fieldOf(index)];
-    return `${name} (bit ${pos}): ${state}. Click to toggle`;
+    return `${name} (bit ${pos}) is ${bitArray[index]}. Click to toggle`;
   }
 
   const cellClass = {

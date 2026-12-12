@@ -36,5 +36,9 @@
     "typescript": "^5.9.3",
     "vitest": "^4.0.18",
     "wrangler": "^4.172.1"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "workerd": false
   }
 }

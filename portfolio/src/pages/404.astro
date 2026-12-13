@@ -23,26 +23,26 @@ import TerminalLayout from '../layouts/TerminalLayout.astro';
     <div class="flex gap-4 font-mono text-sm">
       <a
         href="/"
-        class="px-6 py-3 bg-white text-black font-bold rounded hover:bg-zinc-200 transition-colors focus:outline-none focus:ring-2 focus:ring-zinc-400"
+        class="px-6 py-3 bg-white text-black font-bold rounded hover:bg-zinc-200 transition-colors"
       >
         cd ~/home
       </a>
       <button
         type="button"
         id="go-back"
-        class="px-6 py-3 border border-zinc-700 text-zinc-300 font-bold rounded hover:border-white hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-white"
+        class="px-6 py-3 border border-zinc-700 text-zinc-300 font-bold rounded hover:border-white hover:text-white transition-colors"
       >
         cd ..
       </button>
     </div>
 
-    <div class="mt-12 p-4 bg-zinc-900/40 border border-zinc-800 rounded-lg font-mono text-xs text-zinc-500 max-w-lg">
+    <div class="mt-12 p-4 bg-zinc-900/40 border border-zinc-800 rounded-lg font-mono text-xs text-left text-zinc-400 max-w-lg">
       <div class="flex items-start gap-2">
         <span class="text-red-400">[ERROR]</span>
         <div class="flex-1">
           <div class="mb-1">Request failed with status code 404</div>
-          <div class="text-zinc-600">at Router.match (/handler:L42)</div>
-          <div class="text-zinc-600">at CloudflarePages.serve (/edge:L89)</div>
+          <div class="text-zinc-400">at Router.match (/handler:L42)</div>
+          <div class="text-zinc-400">at Worker.fetch (/edge:L89)</div>
         </div>
       </div>
     </div>
@@ -51,5 +51,10 @@ import TerminalLayout from '../layouts/TerminalLayout.astro';
 
 <script>
   // Attached here, not as onclick="...", so the Content-Security-Policy can forbid inline handlers.
-  document.getElementById('go-back')?.addEventListener('click', () => history.back());
+  const back = document.getElementById('go-back');
+  if (back) {
+    // Opened in a new tab there is nothing to go back to, so the button would do nothing.
+    if (history.length <= 1) back.hidden = true;
+    else back.addEventListener('click', () => history.back());
+  }
 </script>

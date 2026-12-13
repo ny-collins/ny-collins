@@ -37,4 +37,28 @@ const { title, description, intro, interactive, image, imageAlt } = entry.data;
     </div>
 
   </div>
+  <script>
+    // Wide tables and code blocks scroll inside their own box. Astro 7's default Markdown processor takes no
+    // rehype plugins, so the wrapping happens here. A box is made keyboard-focusable only while it overflows.
+    const prose = document.querySelector('.notebook-prose');
+    if (prose) {
+      for (const table of prose.querySelectorAll('table')) {
+        const box = document.createElement('div');
+        box.className = 'table-scroll';
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', 'Scrollable table');
+        table.replaceWith(box);
+        box.append(table);
+      }
+      const sync = (el: HTMLElement) => {
+        if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+        else el.removeAttribute('tabindex');
+      };
+      const watcher = new ResizeObserver((entries) => entries.forEach((e) => sync(e.target as HTMLElement)));
+      prose.querySelectorAll<HTMLElement>('.table-scroll, pre').forEach((el) => {
+        sync(el);
+        watcher.observe(el);
+      });
+    }
+  </script>
 </TerminalLayout>

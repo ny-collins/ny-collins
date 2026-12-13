@@ -92,9 +92,9 @@
   }
 
   const cellClass = {
-    sign: 'bg-red-500/10 text-red-400 hover:bg-red-500/20 focus-visible:ring-red-500',
-    exponent: 'bg-green-500/10 text-green-400 hover:bg-green-500/20 focus-visible:ring-green-500',
-    fraction: 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 focus-visible:ring-blue-500',
+    sign: 'bg-red-500/10 text-red-400 hover:bg-red-500/20',
+    exponent: 'bg-green-500/10 text-green-400 hover:bg-green-500/20',
+    fraction: 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20',
   } as const;
 </script>
 
@@ -116,7 +116,7 @@
         value={text}
         oninput={(e) => onInput(e.currentTarget.value)}
         aria-describedby={parseError ? 'float-error' : undefined}
-        class="bg-transparent text-emerald-400 font-mono text-xl font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500 rounded px-1 w-full md:w-48 text-right"
+        class="bg-transparent text-emerald-400 font-mono text-xl font-bold rounded px-1 w-full md:w-48 text-right"
       />
     </div>
   </div>
@@ -152,13 +152,13 @@
       <li class="text-blue-400">■ fraction · 23 bits</li>
     </ul>
 
-    <div class="grid grid-cols-8 gap-1 md:grid-cols-[repeat(32,minmax(0,1fr))] md:gap-0">
+    <div class="grid grid-cols-8 gap-1 sm:grid-cols-16">
       {#each bitArray as bit, i}
         <button
           type="button"
           onclick={() => flip(i)}
           aria-label={bitLabel(i)}
-          class="min-h-10 md:min-h-0 md:aspect-[3/4] flex items-center justify-center text-sm font-bold font-mono transition-all border border-zinc-800 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:z-10 {cellClass[fieldOf(i)]} {bit === 1 ? 'brightness-125 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]' : 'opacity-50'}"
+          class="min-h-10 flex items-center justify-center text-sm font-mono transition-all border border-zinc-800 active:scale-95 bit-cell {cellClass[fieldOf(i)]} {bit === 1 ? 'font-bold brightness-125 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]' : 'font-normal'}"
         >
           {bit}
         </button>

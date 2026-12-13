@@ -22,9 +22,24 @@
 }
 .notebook-prose pre code { color: #d4d4d8; }
 .notebook-prose blockquote { border-left: 2px solid #3f3f46; padding-left: 1rem; }
-.notebook-prose table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; border: 1px solid #27272a; }
+.notebook-prose table { width: max-content; min-width: 100%; overflow-wrap: normal; border-collapse: collapse; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.75rem; border: 1px solid #27272a; }
 .notebook-prose th { background: #18181b; color: #d4d4d8; text-align: left; padding: 0.75rem; }
 .notebook-prose td { padding: 0.75rem; border-top: 1px solid #27272a; }
 .notebook-prose .t-sign { color: #f87171; }
 .notebook-prose .t-exponent { color: #4ade80; }
 .notebook-prose .t-fraction { color: #60a5fa; }
+
+/* Wide tables scroll inside their own box (see rehypeScrollable in astro.config.mjs) instead of breaking words. */
+.notebook-prose .table-scroll { overflow-x: auto; }
+
+/* One focus indicator for every control. An outline survives Windows High Contrast; a Tailwind ring is a
+   box-shadow, which forced-colours mode removes. */
+:where(a[href], button, input, select, textarea, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+/* The 32 bit buttons touch each other, so their outline is drawn inside them. */
+.bit-cell:focus-visible { outline-offset: -2px; }
+
+/* The sticky header is 41px tall: keep scrolled-to and focused elements below it (WCAG 2.2, 2.4.11). */
+html { scroll-padding-top: 4rem; }

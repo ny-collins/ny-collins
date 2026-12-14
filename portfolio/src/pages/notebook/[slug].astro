@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import TerminalLayout from '../../layouts/TerminalLayout.astro';
 import FloatVisualizer from '../../components/FloatVisualizer.svelte';
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
 
 export async function getStaticPaths() {
   const entries = await getCollection('notebook');
@@ -23,7 +25,7 @@ const { title, description, intro, interactive, image, imageAlt } = entry.data;
 
     <header class="mb-12">
       <h1 class="text-3xl font-bold text-white mb-4">{title}</h1>
-      <p class="text-zinc-400 leading-relaxed">{intro}</p>
+      <p class="font-serif text-lg max-w-prose text-zinc-400 leading-relaxed">{intro}</p>
     </header>
 
     {interactive === 'float-visualizer' && (

@@ -4,11 +4,21 @@
    drawn in the system monospace and the web font was never requested outside the notebook prose. */
 @theme {
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
 }
 
 /* Prose of notebook entries (rendered Markdown). Plain CSS, so it does not depend on Tailwind
    scanning the .md files for class names. */
-.notebook-prose { color: #a1a1aa; font-size: 0.875rem; line-height: 1.7; overflow-wrap: anywhere; }
+.notebook-prose {
+  color: #a1a1aa; font-family: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  font-size: 1.0625rem; line-height: 1.7; overflow-wrap: anywhere;
+}
+/* A line of reading text holds about 70 characters; tables and code blocks keep the full column. */
+.notebook-prose > :where(p, ul, ol, blockquote) { max-width: 32em; }
+/* Show code exactly as typed: no joined symbols for ->, **, !=, <= and the like. */
+.notebook-prose :where(pre, code, table) { font-variant-ligatures: none; }
+/* Code inside a table cell is the size of the cell, not 0.85 of it (that made 10.2px text). */
+.notebook-prose td code, .notebook-prose th code { font-size: 1em; }
 .notebook-prose > * + * { margin-top: 1.5rem; }
 .notebook-prose h2 {
   color: #fff; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.875rem;

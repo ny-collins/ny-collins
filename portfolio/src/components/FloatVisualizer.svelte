@@ -146,7 +146,7 @@
   </div>
 
   <div class="mb-2" role="group" aria-label="IEEE 754 bit pattern: 1 sign bit, 8 exponent bits, 23 fraction bits">
-    <ul class="flex flex-wrap gap-x-4 gap-y-1 mb-2 text-[11px] font-mono">
+    <ul class="flex flex-wrap gap-x-4 gap-y-1 mb-2 text-[0.6875rem] font-mono">
       <li class="text-red-400">■ sign · 1 bit</li>
       <li class="text-green-400">■ exponent · 8 bits</li>
       <li class="text-blue-400">■ fraction · 23 bits</li>

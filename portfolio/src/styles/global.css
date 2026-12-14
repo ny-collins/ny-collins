@@ -59,3 +59,8 @@
 
 /* The sticky header is 41px tall: keep scrolled-to and focused elements below it (WCAG 2.2, 2.4.11). */
 html { scroll-padding-top: 4rem; }
+
+/* A word that cannot fit on a line breaks instead of running off the screen (large text sizes, 320px).
+   `anywhere` also lowers the minimum width of flex and grid items, so they can shrink. Normal words are not
+   affected, and code and tables set their own value below. */
+body { overflow-wrap: anywhere; }

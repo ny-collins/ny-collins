@@ -15,7 +15,7 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
       Available for collaboration
     </div>
 
-    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight break-words">
       Learning how things work.<br>
       <span class="text-zinc-500">From the fundamentals up.</span>
     </h1>
@@ -58,7 +58,7 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
         href="https://github.com/ny-collins"
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sm font-mono text-zinc-400 hover:text-white transition-colors rounded px-2"
+        class="text-sm font-mono text-zinc-400 hover:text-white transition-colors rounded px-2 [overflow-wrap:anywhere]"
       >
         view_all_on_github ->
       </a>
@@ -67,29 +67,29 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
     {groups.map(group => byStatus(group.status).length > 0 && (
       <div class="mb-10 last:mb-0" data-group={group.status}>
         <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-zinc-400">{group.heading}</h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6">
           {byStatus(group.status).map(project => (
             <article
               data-project={project.id}
-              class={`flex flex-col rounded-xl border p-6 ${group.status === 'archived' ? 'border-zinc-800/70 bg-zinc-900/20' : 'border-zinc-800 bg-zinc-900/40'}`}
+              class={`flex min-w-0 flex-col rounded-xl border p-6 ${group.status === 'archived' ? 'border-zinc-800/70 bg-zinc-900/20' : 'border-zinc-800 bg-zinc-900/40'}`}
             >
-              <div class="mb-3 flex items-start justify-between gap-4">
-                <h4 class="text-xl font-bold text-white">{project.title}</h4>
-                <span class="shrink-0 rounded border border-zinc-700 px-2 py-0.5 font-mono text-[11px] text-zinc-300">{group.badge}</span>
+              <div class="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                <h4 class="min-w-0 break-words text-xl font-bold text-white">{project.title}</h4>
+                <span class="shrink-0 rounded border border-zinc-700 px-2 py-0.5 font-mono text-[0.6875rem] text-zinc-300">{group.badge}</span>
               </div>
               <p class="mb-4 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
-              <ul class="mb-4 flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300" aria-label="Technologies used" role="list">
+              <ul class="mb-4 flex flex-wrap gap-2 font-mono text-[0.6875rem] text-zinc-300" aria-label="Technologies used" role="list">
                 {project.stack.map(tech => (
                   <li class="rounded bg-zinc-700 px-2 py-1">{tech}</li>
                 ))}
               </ul>
               <dl class="space-y-3 text-sm">
                 <div>
-                  <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">What it taught me</dt>
+                  <dt class="font-mono text-[0.6875rem] uppercase tracking-wider text-zinc-400">What it taught me</dt>
                   <dd class="mt-1 leading-relaxed text-zinc-300">{project.learned}</dd>
                 </div>
                 <div>
-                  <dt class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Limits</dt>
+                  <dt class="font-mono text-[0.6875rem] uppercase tracking-wider text-zinc-400">Limits</dt>
                   <dd class="mt-1 leading-relaxed text-zinc-300">{project.limits}</dd>
                 </div>
               </dl>
@@ -104,7 +104,7 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
                   >{project.credit.name}</a>
                 </p>
               )}
-              <div class="mt-auto flex gap-5 pt-5 font-mono text-sm">
+              <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 font-mono text-sm">
                 {project.demo && (
                   <a
                     href={project.demo}
@@ -142,22 +142,29 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
   </section>
 
   <section class="mb-20">
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-8">
       <h2 class="text-2xl font-bold text-white">Notebook</h2>
       <span class="text-sm font-mono text-zinc-400">/notebook</span>
     </div>
 
     <div class="grid gap-4">
       {notebook.map(entry => (
-        <a
-          href={`/notebook/${entry.id}/`}
-          data-notebook={entry.id}
-          class="flex flex-col md:flex-row md:items-center justify-between p-6 bg-zinc-900/20 border border-zinc-800/50 hover:border-zinc-600 rounded-lg group transition-all hover:bg-zinc-900/40"
+        <article
+          class="relative flex flex-col md:flex-row md:items-center justify-between p-6 bg-zinc-900/20 border border-zinc-800/50 hover:border-zinc-600 rounded-lg group transition-all hover:bg-zinc-900/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-emerald-400"
         >
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-3 mb-2">
-              <span class="font-mono text-xs text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded">Active</span>
-              <h3 class="text-lg font-bold text-white group-hover:text-emerald-400 transition-colors">{entry.data.title}</h3>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
+              <time
+                datetime={entry.data.date.toISOString().slice(0, 10)}
+                class="font-mono text-xs text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded"
+              >{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
+              <h3 class="text-lg font-bold">
+                <a
+                  href={`/notebook/${entry.id}/`}
+                  data-notebook={entry.id}
+                  class="text-white group-hover:text-emerald-400 transition-colors after:absolute after:inset-0 focus-visible:outline-none"
+                >{entry.data.title}</a>
+              </h3>
             </div>
             <p class="text-sm text-zinc-400 font-mono">{entry.data.summary}</p>
           </div>
@@ -169,9 +176,9 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
               ))}
             </div>
             <span class="hidden md:inline text-zinc-700">|</span>
-            <span class="group-hover:translate-x-1 transition-transform text-white">EXECUTE -></span>
+            <span class="group-hover:translate-x-1 transition-transform text-white" aria-hidden="true">EXECUTE -></span>
           </div>
-        </a>
+        </article>
       ))}
     </div>
   </section>

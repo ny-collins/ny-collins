@@ -48,7 +48,8 @@ test.describe('IEEE 754 Notebook Page', () => {
     await firstBit.press('Enter');
     await page.waitForTimeout(200);
     
-    await expect(page.locator('div[role="status"]').first()).toContainText('Negative (1)');
+    await expect(page.getByText('Negative (1)')).toBeVisible();
+    await expect(page.getByRole('status')).toContainText('Negative');
   });
 
   test('should not have accessibility violations', async ({ page }) => {

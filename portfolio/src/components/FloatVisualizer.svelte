@@ -16,6 +16,9 @@
   let bits = $state(floatToBits(0.1));
   let text = $state('0.1'); // what is currently in the value box
   let parseError = $state<string | null>(null);
+  let announcement = $state(''); // spoken once by the status region; empty until the first change
+  let active = $state(0); // the one bit that is a tab stop; arrow keys move it (roving tabindex)
+  let cells: Array<HTMLButtonElement | undefined> = [];
 
   const info = $derived(decode(bits));
   const bitArray = $derived(Array.from({ length: 32 }, (_, i) => (bits >>> (31 - i)) & 1));
@@ -62,6 +65,7 @@
     bits = floatToBits(value);
     text = shown;
     parseError = null;
+    announce();
   }
 
   function onInput(next: string) {
@@ -79,6 +83,7 @@
     bits = toggleBit(bits, index);
     text = formatValue(decode(bits).value);
     parseError = null;
+    announce();
   }
 
   function fieldOf(index: number): 'sign' | 'exponent' | 'fraction' {
@@ -88,7 +93,29 @@
   function bitLabel(index: number): string {
     const pos = 31 - index;
     const name = { sign: 'Sign bit', exponent: 'Exponent bit', fraction: 'Fraction bit' }[fieldOf(index)];
-    return `${name} (bit ${pos}) is ${bitArray[index]}. Click to toggle`;
+    return `${name} (bit ${pos})`; // the 0/1 state is aria-pressed, not part of the name
+  }
+
+  // One sentence for screen readers after a bit flip, an example button, or a typed value is committed.
+  // Decoded from `bits` directly, so it is never one step behind. The long exact decimal is left out.
+  function announce() {
+    const d = decode(bits);
+    announcement = `${d.sign === 0 ? 'Positive' : 'Negative'}. Stored value ${formatValue(d.value)}. Hex ${d.hex}.`;
+  }
+
+  // Roving tabindex: the 32 bits are one tab stop; the arrow keys, Home and End move within them.
+  function onKeydown(e: KeyboardEvent, i: number) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const next =
+      e.key === 'ArrowRight' ? Math.min(31, i + 1)
+      : e.key === 'ArrowLeft' ? Math.max(0, i - 1)
+      : e.key === 'Home' ? 0
+      : e.key === 'End' ? 31
+      : null;
+    if (next === null) return;
+    e.preventDefault();
+    active = next;
+    cells[next]?.focus();
   }
 
   const cellClass = {
@@ -110,11 +137,11 @@
       <input
         id="float-input"
         type="text"
-        inputmode="decimal"
         autocomplete="off"
         spellcheck="false"
         value={text}
         oninput={(e) => onInput(e.currentTarget.value)}
+        onchange={() => { if (!parseError) announce(); }}
         aria-describedby={parseError ? 'float-error' : undefined}
         class="bg-transparent text-emerald-400 font-mono text-xl font-bold rounded px-1 w-full md:w-48 text-right"
       />
@@ -152,30 +179,38 @@
       <li class="text-blue-400">■ fraction · 23 bits</li>
     </ul>
 
-    <div class="grid grid-cols-8 gap-1 sm:grid-cols-16">
+    <div class="grid grid-cols-8 gap-1 sm:grid-cols-16" role="toolbar" aria-label="Bits, most significant first. Arrow keys move between bits, Space or Enter flips one.">
       {#each bitArray as bit, i}
         <button
           type="button"
+          bind:this={cells[i]}
           onclick={() => flip(i)}
+          onkeydown={(e) => onKeydown(e, i)}
+          onfocus={() => (active = i)}
+          tabindex={i === active ? 0 : -1}
+          aria-pressed={bit === 1}
+          data-bit={bit}
           aria-label={bitLabel(i)}
-          class="min-h-10 flex items-center justify-center text-sm font-mono transition-all border border-zinc-800 active:scale-95 bit-cell {cellClass[fieldOf(i)]} {bit === 1 ? 'font-bold brightness-125 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]' : 'font-normal'}"
+          class="min-h-10 flex items-center justify-center text-sm font-mono before:content-[attr(data-bit)] transition-all border border-zinc-800 active:scale-95 bit-cell {cellClass[fieldOf(i)]} {bit === 1 ? 'font-bold brightness-125 shadow-[inset_0_0_10px_rgba(0,0,0,0.5)]' : 'font-normal'}"
         >
-          {bit}
         </button>
       {/each}
     </div>
   </div>
 
+  <!-- The one live region: it says the stored value once per change instead of each readout speaking. -->
+  <p role="status" class="sr-only">{announcement}</p>
+
   <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono border-t border-zinc-800 pt-4">
-    <div role="status" aria-live="polite">
+    <div>
       <span class="text-red-400 block mb-1">SIGN BIT</span>
       <span class="text-zinc-400">{info.sign === 0 ? 'Positive' : 'Negative'} ({info.sign})</span>
     </div>
-    <div role="status" aria-live="polite">
+    <div>
       <span class="text-green-400 block mb-1">EXPONENT FIELD</span>
       <span class="text-zinc-400">{exponentText}</span>
     </div>
-    <div role="status" aria-live="polite">
+    <div>
       <span class="text-blue-400 block mb-1">HEX REPRESENTATION</span>
       <span class="text-zinc-300">{info.hex}</span>
     </div>

@@ -53,9 +53,9 @@ test('the visualizer still hydrates and responds under the policy', async ({ pag
   test.skip(!res?.headers()['content-security-policy'], 'Run `npm run test:e2e:pages` after `npm run build`.');
 
   await page.click('button:has-text("+∞")');
-  await expect(page.locator('text=0x7F800000')).toBeVisible();
+  await expect(page.getByText('0x7F800000', { exact: true })).toBeVisible();
   await page.locator('button[aria-label*="Sign bit"]').click();
-  await expect(page.locator('text=0xFF800000')).toBeVisible();
+  await expect(page.getByText('0xFF800000', { exact: true })).toBeVisible();
 
   expect(await violations(page)).toEqual([]);
   expect(problems).toEqual([]);

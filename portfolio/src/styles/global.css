@@ -48,6 +48,20 @@
 /* Wide tables scroll inside their own box (see rehypeScrollable in astro.config.mjs) instead of breaking words. */
 .notebook-prose .table-scroll { overflow-x: auto; }
 
+/* Scroll cue: the edge that still has content beyond it fades out. [data-more] is set by the script in
+   notebook/[slug].astro ("end" = more on the right, "start" = more on the left, "both"). A mask clips the
+   box's border too, so a focused box keeps its outline inside the edge instead of outside it. */
+.notebook-prose :is(.table-scroll, pre)[data-more="end"] {
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.notebook-prose :is(.table-scroll, pre)[data-more="start"] {
+  mask-image: linear-gradient(to left, #000 calc(100% - 2.5rem), transparent);
+}
+.notebook-prose :is(.table-scroll, pre)[data-more="both"] {
+  mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent);
+}
+.notebook-prose :is(.table-scroll, pre):focus-visible { outline-offset: -2px; }
+
 /* One focus indicator for every control. An outline survives Windows High Contrast; a Tailwind ring is a
    box-shadow, which forced-colours mode removes. */
 :where(a[href], button, input, select, textarea, summary, [tabindex="0"]):focus-visible {

@@ -52,14 +52,18 @@ const { title, description, intro, interactive, image, imageAlt } = entry.data;
         table.replaceWith(box);
         box.append(table);
       }
+      // data-more names the edge(s) with content still out of view; the stylesheet fades those edges.
       const sync = (el: HTMLElement) => {
-        if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
+        const max = el.scrollWidth - el.clientWidth;
+        if (max > 0) el.tabIndex = 0;
         else el.removeAttribute('tabindex');
+        el.dataset.more = max <= 0 ? '' : el.scrollLeft <= 1 ? 'end' : el.scrollLeft >= max - 1 ? 'start' : 'both';
       };
       const watcher = new ResizeObserver((entries) => entries.forEach((e) => sync(e.target as HTMLElement)));
       prose.querySelectorAll<HTMLElement>('.table-scroll, pre').forEach((el) => {
         sync(el);
         watcher.observe(el);
+        el.addEventListener('scroll', () => sync(el), { passive: true });
       });
     }
   </script>

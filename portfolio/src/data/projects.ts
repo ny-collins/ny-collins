@@ -15,6 +15,7 @@ export interface Project {
   demo?: string;
   repo: string;
   credit?: { label: string; name: string; url: string };
+  featured?: boolean;
 }
 
 export const projects = data as unknown as Project[];
@@ -26,3 +27,6 @@ export const groups: { status: ProjectStatus; heading: string; badge: string }[]
 ];
 
 export const byStatus = (status: ProjectStatus) => projects.filter((p) => p.status === status);
+
+export const featured = projects.filter((p) => p.featured);
+export const rest = projects.filter((p) => !p.featured);

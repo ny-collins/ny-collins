@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 // WCAG 1.4.4 (Resize Text): text must scale when the reader raises the browser's default font size, which
 // changes the root font size. Text set in px ignores that, so each element's size is measured at the normal
 // root size and again at 200%, and every one of them has to roughly double.
-const pages = ['/', '/notebook/ieee-754/', '/notebook/metar-rounding/'];
+const pages = ['/', '/projects/', '/notebook/ieee-754/', '/notebook/metar-rounding/'];
 
 for (const path of pages) {
   test(`all text scales with the root font size on ${path}`, async ({ page }) => {

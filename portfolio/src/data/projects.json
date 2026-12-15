@@ -1,6 +1,7 @@
 [
   {
     "id": "tabiri",
+    "featured": true,
     "title": "Tabiri",
     "status": "live",
     "summary": "Hourly temperature forecasts for Nairobi, with an uncertainty band measured from how past forecasts compared with airport observations.",
@@ -13,6 +14,7 @@
   },
   {
     "id": "coweekjv",
+    "featured": true,
     "title": "CoweeKJV",
     "status": "live",
     "summary": "A King James Version Bible reader, with the Apocrypha, that installs like an app and can filter books by Protestant, Catholic or Orthodox canon.",
@@ -36,6 +38,7 @@
   },
   {
     "id": "geodrome",
+    "featured": true,
     "title": "Geodrome",
     "status": "live",
     "summary": "An interactive 3D globe and 2D Mercator map for finding antipodes, great circles and distances between points, with unit tests for the maths.",
@@ -47,6 +50,7 @@
   },
   {
     "id": "techbros",
+    "featured": true,
     "title": "TechBros",
     "status": "live",
     "summary": "A study library that keeps files available offline and sends them directly between two devices.",

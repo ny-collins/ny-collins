@@ -1,126 +1,108 @@
 ---
 import TerminalLayout from '../layouts/TerminalLayout.astro';
-import { groups, byStatus } from '../data/projects';
+import ProjectCard from '../components/ProjectCard.astro';
+import { groups, featured, rest, projects } from '../data/projects';
 import { getCollection } from 'astro:content';
 import { background } from '../data/background';
 
 // Newest first.
 const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const initials = [...'cm'].map((char) => {
+  const code = char.charCodeAt(0);
+  return { char, hex: `0x${code.toString(16).toUpperCase()}`, bits: code.toString(2).padStart(8, '0').split('') };
+});
+
+const peek = rest[0];
+const peekBadge = groups.find((g) => g.status === peek?.status)?.badge;
 ---
 
 <TerminalLayout title="Collins Mwangi, Data Science student" home>
 
   <section class="mb-20 pt-10">
-    <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight break-words">
-      Learning how things work.<br>
-      <span class="text-zinc-500">From the fundamentals up.</span>
-    </h1>
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:gap-8">
+      <img
+        src="/mark-192.png"
+        srcset="/mark-192.png 192w, /mark-512.png 512w"
+        sizes="(min-width: 768px) 10rem, (min-width: 640px) 8rem, 6rem"
+        width="192"
+        height="192"
+        alt=""
+        fetchpriority="high"
+        decoding="async"
+        class="h-24 w-24 shrink-0 rounded-full sm:h-32 sm:w-32 md:h-40 md:w-40"
+      />
+      <div class="min-w-0">
+        <h1 class="break-words font-mono text-3xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">Collins Mwangi</h1>
+        <p class="mt-3 text-lg text-zinc-300 sm:text-xl">Data Science student, University of Nairobi</p>
+        <p class="mt-2 text-lg text-emerald-400 sm:text-xl">Learning how things work, from the fundamentals up.</p>
+        <div class="mt-5 flex flex-wrap gap-x-3 gap-y-1.5" aria-hidden="true" data-testid="initials-bits">
+          {initials.map((byte, index) => (
+            <div class="flex max-w-full flex-wrap gap-0.5" data-byte={byte.char}>
+              {byte.bits.map(bit => (
+                <span
+                  data-bit={bit}
+                  class={`flex h-6 w-5 items-center justify-center border font-mono text-xs before:content-[attr(data-bit)] ${index === 0 ? 'border-emerald-900 bg-emerald-950/40 text-emerald-400' : 'border-blue-900 bg-blue-950/40 text-blue-400'} ${bit === '1' ? 'font-bold' : 'font-normal'}`}
+                ></span>
+              ))}
+            </div>
+          ))}
+        </div>
+        <p class="mt-2 font-mono text-[0.6875rem] text-zinc-400" data-testid="initials-caption">
+          "cm" in ASCII: {initials.map(byte => byte.hex).join(' ')}
+        </p>
+      </div>
+    </div>
 
-    <p class="text-xl text-zinc-400 max-w-2xl leading-relaxed">
-      I'm Collins Mwangi, a <strong class="text-white">Data Science</strong> student at the University of Nairobi.
+    <p class="mt-10 max-w-2xl text-xl leading-relaxed text-zinc-400">
       I study mathematics, computers and networks, and I use this site to share what I build and what I'm working out.
     </p>
 
-    <p class="mt-4 text-sm text-zinc-400 max-w-2xl leading-relaxed" data-testid="how-i-work">
+    <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400" data-testid="how-i-work">
       I build my apps with an AI coding assistant while I learn to write code by hand, so the projects below show
       what I set out to make, not yet what I can write unaided.
     </p>
-
-    <div class="mt-10 flex flex-wrap gap-4 font-mono text-sm">
-      <div class="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded flex items-center gap-2 text-zinc-300">
-        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
-        Data Science, University of Nairobi
-      </div>
-      <div class="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded flex items-center gap-2 text-zinc-300">
-        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
-        Networking, ISP internship 2025
-      </div>
-      <div class="px-4 py-2 bg-zinc-900 border border-zinc-800 rounded flex items-center gap-2 text-zinc-300">
-        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
-        Linux, my everyday system
-      </div>
-    </div>
   </section>
 
-  <section class="mb-20" id="projects">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 mb-8">
+  <section class="mb-20" id="projects" aria-labelledby="projects-heading">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div>
-        <h2 class="text-2xl font-bold text-white">Projects</h2>
-        <p class="mt-2 max-w-xl text-sm text-zinc-400">
-          What I have built, what each one taught me, and what does not work yet.
+        <h2 id="projects-heading" class="text-2xl font-bold text-white">Projects</h2>
+        <p class="mt-2 max-w-xl text-sm text-zinc-400" data-testid="projects-count">
+          Showing {featured.length} of {projects.length}. What I have built, what each one taught me, and what does not work yet.
         </p>
       </div>
       <a
-        href="https://github.com/ny-collins"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm font-mono text-zinc-400 hover:text-white transition-colors rounded px-2 [overflow-wrap:anywhere]"
-      >
-        view_all_on_github ->
-      </a>
+        href="/projects/"
+        class="inline-flex min-h-11 items-center rounded font-mono text-sm text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
+      >All {projects.length} projects</a>
     </div>
 
-    {groups.map(group => byStatus(group.status).length > 0 && (
-      <div class="mb-10 last:mb-0" data-group={group.status}>
-        <h3 class="mb-4 font-mono text-xs uppercase tracking-widest text-zinc-400">{group.heading}</h3>
-        <div class="grid grid-cols-[minmax(0,1fr)] md:grid-cols-2 gap-6">
-          {byStatus(group.status).map(project => (
-            <article
-              data-project={project.id}
-              class={`flex min-w-0 flex-col rounded-xl border p-6 ${group.status === 'archived' ? 'border-zinc-800/70 bg-zinc-900/20' : 'border-zinc-800 bg-zinc-900/40'}`}
-            >
-              <div class="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                <h4 class="min-w-0 break-words text-xl font-bold text-white">{project.title}</h4>
-                <span class="shrink-0 rounded border border-zinc-700 px-2 py-0.5 font-mono text-[0.6875rem] text-zinc-300">{group.badge}</span>
-              </div>
-              <p class="mb-4 text-sm leading-relaxed text-zinc-400">{project.summary}</p>
-              <ul class="mb-4 flex flex-wrap gap-2 font-mono text-[0.6875rem] text-zinc-300" aria-label="Technologies used" role="list">
-                {project.stack.map(tech => (
-                  <li class="rounded bg-zinc-700 px-2 py-1">{tech}</li>
-                ))}
-              </ul>
-              <dl class="space-y-3 text-sm">
-                <div>
-                  <dt class="font-mono text-[0.6875rem] uppercase tracking-wider text-zinc-400">What it taught me</dt>
-                  <dd class="mt-1 leading-relaxed text-zinc-300">{project.learned}</dd>
-                </div>
-                <div>
-                  <dt class="font-mono text-[0.6875rem] uppercase tracking-wider text-zinc-400">Limits</dt>
-                  <dd class="mt-1 leading-relaxed text-zinc-300">{project.limits}</dd>
-                </div>
-              </dl>
-              {project.credit && (
-                <p class="mt-3 text-xs text-zinc-400">
-                  {project.credit.label}{' '}
-                  <a
-                    href={project.credit.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="underline hover:text-white rounded"
-                  >{project.credit.name}</a>
-                </p>
-              )}
-              <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-5 font-mono text-sm">
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-emerald-400 hover:text-emerald-300 rounded"
-                  >live ->{' '}<span class="sr-only">{project.title}</span></a>
-                )}
-                <a
-                  href={project.repo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-zinc-300 hover:text-white rounded"
-                >source ->{' '}<span class="sr-only">{project.title}</span></a>
-              </div>
-            </article>
-          ))}
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
+      {featured.map(project => <ProjectCard project={project} />)}
+    </div>
+
+    {peek && (
+      <div class="mt-6">
+        <div
+          aria-hidden="true"
+          data-testid="projects-peek"
+          class="pointer-events-none max-h-20 select-none overflow-hidden rounded-t-xl border border-b-0 border-zinc-800 bg-zinc-900/40 p-6 [mask-image:linear-gradient(to_bottom,black_20%,transparent)]"
+        >
+          <div class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+            <p class="min-w-0 break-words text-xl font-bold text-white">{peek.title}</p>
+            <span class="shrink-0 rounded border border-zinc-700 px-2 py-0.5 font-mono text-[0.6875rem] text-zinc-300">{peekBadge}</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-400">{peek.summary}</p>
+        </div>
+        <div class="mt-3 flex justify-center">
+          <a
+            href="/projects/"
+            class="inline-flex min-h-11 items-center rounded border border-zinc-700 px-5 font-mono text-sm text-zinc-300 transition-colors hover:border-white hover:text-white"
+          >See all {projects.length} projects</a>
         </div>
       </div>
-    ))}
+    )}
   </section>
 
   <section class="mb-20" id="background">
@@ -196,12 +178,6 @@ const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.ge
         rel="noopener noreferrer"
         class="inline-flex min-h-11 items-center text-zinc-300 underline underline-offset-4 hover:text-white rounded"
       >github.com/ny-collins<span class="sr-only"> (opens in a new tab)</span></a>
-      <a
-        href="https://x.com/CollinsMwa206"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex min-h-11 items-center text-zinc-300 underline underline-offset-4 hover:text-white rounded"
-      >x.com/CollinsMwa206<span class="sr-only"> (opens in a new tab)</span></a>
     </address>
   </section>
 

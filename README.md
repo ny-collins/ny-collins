@@ -7,8 +7,7 @@
 
   <p>
     <a href="https://portfolio.ny-collins.workers.dev">portfolio.ny-collins.workers.dev</a> •
-    <a href="mailto:mwangicollins391@gmail.com">Email</a> •
-    <a href="https://x.com/CollinsMwa206">X</a>
+    <a href="mailto:mwangicollins391@gmail.com">Email</a>
   </p>
 </div>
 

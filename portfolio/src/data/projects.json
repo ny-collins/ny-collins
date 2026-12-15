@@ -38,10 +38,10 @@
     "id": "geodrome",
     "title": "Geodrome",
     "status": "live",
-    "summary": "An interactive 3D globe and 2D map for finding antipodes, great circles and distances between points.",
+    "summary": "An interactive 3D globe and 2D Mercator map for finding antipodes, great circles and distances between points, with unit tests for the maths.",
     "stack": ["TypeScript", "Three.js", "Vite", "Canvas"],
     "learned": "Converting between latitude and longitude and 3D vectors, the haversine formula, and tracing a great circle by rotating a point about an axis.",
-    "limits": "Two known bugs that I am fixing: great circles at diagonal headings are drawn mirrored left to right, and the 2D map is labelled Mercator but is an equirectangular projection.",
+    "limits": "Markers can only be dropped by double-clicking the globe, so apart from the location menu there is no keyboard or screen-reader route to the maps. The country outlines are fetched from a CDN when the page loads, so the maps need a connection.",
     "demo": "https://geodrome.pages.dev",
     "repo": "https://github.com/ny-collins/geodrome"
   },

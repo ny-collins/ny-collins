@@ -59,6 +59,31 @@ test.describe('Portfolio Homepage', () => {
     await expect(emailLink).toBeVisible();
     await expect(emailLink).toHaveAttribute('href', 'mailto:mwangicollins391@gmail.com');
   });
+
+  test('does not claim availability', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText(/available for collaboration/i)).toHaveCount(0);
+  });
+
+  test('contact section prints the address as the link text and links to GitHub and X', async ({ page }) => {
+    await page.goto('/');
+    const contact = page.getByTestId('contact');
+    await expect(contact.getByRole('heading', { name: 'Get in touch' })).toBeVisible();
+    await expect(contact.getByRole('link', { name: 'mwangicollins391@gmail.com' })).toHaveAttribute('href', 'mailto:mwangicollins391@gmail.com');
+    await expect(contact.getByRole('link', { name: /github\.com\/ny-collins/ })).toHaveAttribute('href', 'https://github.com/ny-collins');
+    await expect(contact.getByRole('link', { name: /x\.com\/CollinsMwa206/ })).toHaveAttribute('href', 'https://x.com/CollinsMwa206');
+  });
+
+  test('contact links are at least 44px tall', async ({ page }) => {
+    await page.goto('/');
+    const links = page.getByTestId('contact').getByRole('link');
+    await expect(links).toHaveCount(3);
+    for (const link of await links.all()) {
+      await link.scrollIntoViewIfNeeded();
+      const box = await link.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
+  });
 });
 
 test.describe('Accessibility', () => {

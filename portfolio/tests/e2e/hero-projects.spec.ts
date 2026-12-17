@@ -82,3 +82,18 @@ test.describe('Projects page', () => {
     expect(await res.text()).toContain('/projects/');
   });
 });
+
+test.describe('Icons', () => {
+  test('every icon the head names, and the manifest and its icons, can be fetched', async ({ page, request }) => {
+    await page.goto('/');
+    const hrefs = await page.locator('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="manifest"]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    expect(hrefs.sort()).toEqual(['/apple-touch-icon.png', '/favicon-16x16.png', '/favicon-32x32.png', '/favicon.ico', '/site.webmanifest']);
+    for (const href of hrefs) {
+      const res = await request.get(href!);
+      expect(res.status(), href!).toBe(200);
+    }
+    const manifest = await (await request.get('/site.webmanifest')).json();
+    expect(manifest.name).toBe('Collins Mwangi');
+    for (const icon of manifest.icons) expect((await request.get(icon.src)).status(), icon.src).toBe(200);
+  });
+});

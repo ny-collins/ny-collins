@@ -56,7 +56,7 @@
     "summary": "A study library that keeps files available offline and sends them directly between two devices.",
     "stack": ["JavaScript", "Vite", "WebRTC", "PeerJS", "IndexedDB", "Cloudflare R2"],
     "learned": "How two browsers connect with WebRTC (signalling, STUN and TURN), sending files in chunks with a SHA-256 check, and storing them in IndexedDB.",
-    "limits": "Uploading to the shared library is an admin feature that I have not hardened yet.",
+    "limits": "Uploading to the shared library is admin-only and capped at 500 MiB per file, but it has no lockout after failed attempts and no storage quotas yet. Direct transfers have been tested between two devices on different networks; the offline QR pairing has only been tested automatically.",
     "demo": "https://techbros.pages.dev",
     "repo": "https://github.com/ny-collins/techbros"
   },

@@ -7,6 +7,7 @@ const PAGES = [
   ['ieee-754', '/notebook/ieee-754/'],
   ['metar-rounding', '/notebook/metar-rounding/'],
   ['projects', '/projects/'],
+  ['notebook', '/notebook/'],
   ['404', '/404.html'],
 ] as const;
 const WCAG22 = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];

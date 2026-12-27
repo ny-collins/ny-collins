@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import TerminalLayout from '../../layouts/TerminalLayout.astro';
+import NotebookCard from '../../components/NotebookCard.astro';
+import { byYear, entriesLabel, newestFirst } from '../../lib/notebook';
+
+const entries = newestFirst(await getCollection('notebook'));
+const years = byYear(entries);
+---
+
+<TerminalLayout
+  title="Notebook"
+  description="Things Collins Mwangi has worked out and written up step by step, some with interactive pages, newest first."
+>
+  <p class="mb-6 font-mono text-sm">
+    <a href="/" class="inline-flex min-h-11 items-center rounded text-zinc-300 underline underline-offset-4 hover:text-white"><span aria-hidden="true">&lt;-&nbsp;</span>Home</a>
+  </p>
+
+  <section aria-labelledby="notebook-heading">
+    <div class="mb-10">
+      <h1 id="notebook-heading" class="text-4xl font-bold tracking-tight text-white">Notebook</h1>
+      <p class="mt-3 max-w-xl text-sm text-zinc-400" data-testid="notebook-count">
+        {entriesLabel(entries.length)}: things I have worked out, written up step by step. Newest first.
+      </p>
+    </div>
+
+    {years.map(group => (
+      <div class="mb-10 last:mb-0" data-year={group.year}>
+        <h2 class="mb-4 font-mono text-xs uppercase tracking-widest text-zinc-400">{group.year}</h2>
+        <div class="grid gap-4">
+          {group.entries.map(entry => <NotebookCard entry={entry} />)}
+        </div>
+      </div>
+    ))}
+  </section>
+</TerminalLayout>

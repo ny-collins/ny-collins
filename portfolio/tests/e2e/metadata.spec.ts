@@ -76,8 +76,8 @@ test.describe('Footer and 404', () => {
 });
 
 test.describe('Every notebook entry', () => {
-  test('is listed on the homepage and has a title, canonical URL and a reachable social card', async ({ page, request }) => {
-    await page.goto('/');
+  test('is listed on the notebook page and has a title, canonical URL and a reachable social card', async ({ page, request }) => {
+    await page.goto('/notebook/');
     const ids = await page.locator('a[data-notebook]').evaluateAll((els) => els.map((e) => e.getAttribute('data-notebook')));
     expect(ids.length).toBeGreaterThan(0);
     for (const id of ids) {

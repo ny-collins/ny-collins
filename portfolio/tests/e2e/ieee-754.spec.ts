@@ -64,6 +64,6 @@ test.describe('IEEE 754 Notebook Page', () => {
     await page.goto('/notebook/ieee-754/');
 
     await page.click('text=cd ..');
-    await expect(page).toHaveURL('/');
+    await expect(page).toHaveURL('/notebook/');
   });
 });

@@ -4,9 +4,12 @@ import ProjectCard from '../components/ProjectCard.astro';
 import { groups, featured, rest, projects } from '../data/projects';
 import { getCollection } from 'astro:content';
 import { background } from '../data/background';
+import NotebookCard from '../components/NotebookCard.astro';
+import { HOME_COUNT, entriesLabel, newestFirst } from '../lib/notebook';
 
-// Newest first.
-const notebook = (await getCollection('notebook')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const notebook = newestFirst(await getCollection('notebook'));
+const recent = notebook.slice(0, HOME_COUNT);
+const nbPeek = notebook[HOME_COUNT];
 
 const initials = [...'cm'].map((char) => {
   const code = char.charCodeAt(0);
@@ -119,46 +122,42 @@ const peekBadge = groups.find((g) => g.status === peek?.status)?.badge;
     </ol>
   </section>
 
-  <section class="mb-20">
-    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mb-8">
-      <h2 class="text-2xl font-bold text-white">Notebook</h2>
-      <span class="text-sm font-mono text-zinc-400">/notebook</span>
+  <section class="mb-20" id="notebook" aria-labelledby="notebook-heading">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div>
+        <h2 id="notebook-heading" class="text-2xl font-bold text-white">Notebook</h2>
+        <p class="mt-2 max-w-xl text-sm text-zinc-400" data-testid="notebook-count">
+          {nbPeek ? `Showing the newest ${recent.length} of ${notebook.length}. ` : ''}Things I have worked out, written up step by step.
+        </p>
+      </div>
+      <a
+        href="/notebook/"
+        class="inline-flex min-h-11 items-center rounded font-mono text-sm text-emerald-400 underline underline-offset-4 hover:text-emerald-300"
+      >All {entriesLabel(notebook.length)}</a>
     </div>
 
     <div class="grid gap-4">
-      {notebook.map(entry => (
-        <article
-          class="relative flex flex-col md:flex-row md:items-center justify-between p-6 bg-zinc-900/20 border border-zinc-800/50 hover:border-zinc-600 rounded-lg group transition-all hover:bg-zinc-900/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-emerald-400"
-        >
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-2">
-              <time
-                datetime={entry.data.date.toISOString().slice(0, 10)}
-                class="font-mono text-xs text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded"
-              >{entry.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</time>
-              <h3 class="text-lg font-bold">
-                <a
-                  href={`/notebook/${entry.id}/`}
-                  data-notebook={entry.id}
-                  class="text-white group-hover:text-emerald-400 transition-colors after:absolute after:inset-0 focus-visible:outline-none"
-                >{entry.data.title}</a>
-              </h3>
-            </div>
-            <p class="text-sm text-zinc-400 font-mono">{entry.data.summary}</p>
-          </div>
-
-          <div class="mt-4 md:mt-0 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-zinc-400">
-            <div class="flex flex-wrap gap-x-2">
-              {entry.data.tags.map(tag => (
-                <span>#{tag}</span>
-              ))}
-            </div>
-            <span class="hidden md:inline text-zinc-700">|</span>
-            <span class="group-hover:translate-x-1 transition-transform text-white" aria-hidden="true">EXECUTE -></span>
-          </div>
-        </article>
-      ))}
+      {recent.map(entry => <NotebookCard entry={entry} />)}
     </div>
+
+    {nbPeek && (
+      <div class="mt-4">
+        <div
+          aria-hidden="true"
+          data-testid="notebook-peek"
+          class="pointer-events-none max-h-20 select-none overflow-hidden rounded-t-lg border border-b-0 border-zinc-800/50 bg-zinc-900/20 p-6 [mask-image:linear-gradient(to_bottom,black_20%,transparent)]"
+        >
+          <p class="min-w-0 break-words text-lg font-bold text-white">{nbPeek.data.title}</p>
+          <p class="mt-2 font-mono text-sm text-zinc-400">{nbPeek.data.summary}</p>
+        </div>
+        <div class="mt-3 flex justify-center">
+          <a
+            href="/notebook/"
+            class="inline-flex min-h-11 items-center rounded border border-zinc-700 px-5 font-mono text-sm text-zinc-300 transition-colors hover:border-white hover:text-white"
+          >See all {entriesLabel(notebook.length)}</a>
+        </div>
+      </div>
+    )}
   </section>
 
   <section class="max-w-2xl pt-10 border-t border-zinc-800" aria-labelledby="contact-heading" data-testid="contact">

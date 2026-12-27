@@ -36,7 +36,7 @@
     "happy-dom": "^21.0.4",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18",
-    "wrangler": "^4.172.1"
+    "wrangler": "^4.177.0"
   },
   "allowScripts": {
     "esbuild": false,

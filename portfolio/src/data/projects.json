@@ -26,15 +26,15 @@
     "credit": { "label": "Text from", "name": "aruljohn/Bible-kjv", "url": "https://github.com/aruljohn/Bible-kjv" }
   },
   {
-    "id": "speedcheck",
-    "title": "SpeedCheck",
+    "id": "netgauge",
+    "title": "NetGauge",
     "status": "live",
     "summary": "A browser speed test that reports download, upload, latency, jitter and latency under load.",
     "stack": ["JavaScript", "Web Workers", "Node.js", "Express"],
     "learned": "Why a test uses parallel streams and discards a warm-up period (TCP slow start), and how bufferbloat is measured as the rise in latency under load.",
     "limits": "The test server is in Amsterdam, so it measures the path to Amsterdam, and it has not been calibrated against a reference test. The free-tier server sleeps when idle, so the first run can be slow.",
-    "demo": "https://speed-test-ahc.pages.dev",
-    "repo": "https://github.com/ny-collins/internet_speed_test"
+    "demo": "https://netgauge.pages.dev",
+    "repo": "https://github.com/ny-collins/netgauge"
   },
   {
     "id": "geodrome",
